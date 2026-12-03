@@ -3,15 +3,46 @@ package com.devconnect.DevConnect.model;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import jakarta.persistence.CollectionTable;
+import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "projects")
 public class Project {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long projectId;
+
+    @Column(name = "project_title", nullable = false, length = 100)
     private String projectTitle;
+
+    @Column(name = "project_description", length = 5000)
     private String projectDescription;
+
+    @ElementCollection(fetch = FetchType.LAZY)
+    @CollectionTable(name = "project_skills", joinColumns = @JoinColumn(name = "project_id"))
     private List<String> skills;
+
+    @Column(name = "project_owner_id")
     private Long projectOwnerId;
+
+    @Column(name = "project_created_at", updatable = false)
     private LocalDateTime projectCreatedAt;
+
+    @Column(name = "github_url")
     private String gitHubUrl;
+
+    @ElementCollection(fetch = FetchType.LAZY)
+    @CollectionTable(name = "project_members", joinColumns = @JoinColumn(name = "project_id"))
     private List<Long> memberIds;
 
 
